@@ -39,7 +39,7 @@ const (
 const (
 	notifyTestName    = "테스트 메시지 · 채널 설정 정상"
 	notifyTestClass   = "연결 테스트"
-	notifyTestSummary = "ARTEX 알림 채널 테스트 메시지입니다. 이 메시지를 받으셨다면 채널 설정이 정상입니다."
+	notifyTestSummary = "Qualipr 알림 채널 테스트 메시지입니다. 이 메시지를 받으셨다면 채널 설정이 정상입니다."
 )
 
 // notifyChannelDTO 是渠道的对外表述。

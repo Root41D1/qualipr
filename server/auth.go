@@ -116,10 +116,10 @@ func randomToken(n int) (string, error) {
 	return string(buf), nil
 }
 
-// signJWT issues a 7-day HS256 token for user ARTEX.
+// signJWT issues a 7-day HS256 token for user Qualipr.
 func signJWT(key []byte) (string, error) {
 	return jwt.NewWithClaims(jwt.SigningMethodHS256, jwt.RegisteredClaims{
-		Subject:   "ARTEX",
+		Subject:   "Qualipr",
 		ExpiresAt: jwt.NewNumericDate(time.Now().Add(jwtTTL)),
 		IssuedAt:  jwt.NewNumericDate(time.Now()),
 	}).SignedString(key)
@@ -262,7 +262,7 @@ func (s *Server) bootstrapAuth() {
 			return
 		} else {
 			s.setPassHash(string(h))
-			log.Printf("[auth] initialised the admin password from environment variable %s (username ARTEX)", adminPasswordEnv)
+			log.Printf("[auth] initialised the admin password from environment variable %s (username Qualipr)", adminPasswordEnv)
 			return
 		}
 	}
@@ -685,7 +685,7 @@ func (s *Server) authLogin(w http.ResponseWriter, r *http.Request) {
 	// Always run the bcrypt comparison so a wrong username costs the same as a
 	// wrong password (no username oracle, no timing shortcut).
 	pwErr := bcrypt.CompareHashAndPassword([]byte(hash), []byte(req.Password))
-	if req.Username != "ARTEX" || pwErr != nil {
+	if req.Username != "Qualipr" || pwErr != nil {
 		s.limiter().fail(key)
 		log.Printf("[auth] login failed (client=%s)", clientLogID(r))
 		writeErr(w, 401, authErrBadCredential)

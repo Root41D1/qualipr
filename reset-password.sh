@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # =============================================================================
-# ARTEX 관리자 비밀번호 재설정 스크립트
+# Qualipr 관리자 비밀번호 재설정 스크립트
 #
-# 로그인 사용자 이름은 ARTEX 로 고정입니다. 비밀번호는 bcrypt 해시로 데이터베이스 settings 테이블의
+# 로그인 사용자 이름은 Qualipr 로 고정입니다. 비밀번호는 bcrypt 해시로 데이터베이스 settings 테이블의
 # auth.password_hash 키에 저장됩니다. 이 스크립트는 데이터베이스에 접속한 뒤 pgcrypto 로 DB 안에서 bcrypt 해시를 생성해
 # 그 키에 다시 씁니다. 백엔드 로그인 검증(golang.org/x/crypto/bcrypt)과 완전히 호환됩니다.
 #
@@ -124,7 +124,7 @@ info "배포 모드: $MODE"
 
 # ---- 새 비밀번호 수집 -----------------------------------------------------------
 if [[ -z "$NEWPASS" ]]; then
-  read -r -s -p "새 비밀번호 입력(사용자 이름은 ARTEX 로 고정):" NEWPASS; echo >&2
+  read -r -s -p "새 비밀번호 입력(사용자 이름은 Qualipr 로 고정):" NEWPASS; echo >&2
   [[ -n "$NEWPASS" ]] || die "비밀번호는 비워 둘 수 없습니다"
   read -r -s -p "확인을 위해 다시 입력:" NEWPASS2; echo >&2
   [[ "$NEWPASS" == "$NEWPASS2" ]] || die "두 번 입력한 값이 일치하지 않습니다"
@@ -178,7 +178,7 @@ if [[ "$MODE" == "local" ]]; then
 
   info "대상 데이터베이스: $target"
   if [[ "$ASSUME_YES" -ne 1 ]]; then
-    read -r -p "이 데이터베이스에서 ARTEX 비밀번호를 재설정할까요? [y/N]" ans
+    read -r -p "이 데이터베이스에서 Qualipr 비밀번호를 재설정할까요? [y/N]" ans
     [[ "$ans" == "y" || "$ans" == "Y" ]] || die "취소했습니다"
   fi
 
@@ -212,7 +212,7 @@ else
 
   info "대상: 컨테이너 $CONTAINER 안 psql -U $DUSER -d $DNAME(exec=$EXEC_KIND)"
   if [[ "$ASSUME_YES" -ne 1 ]]; then
-    read -r -p "이 컨테이너 데이터베이스에서 ARTEX 비밀번호를 재설정할까요? [y/N]" ans
+    read -r -p "이 컨테이너 데이터베이스에서 Qualipr 비밀번호를 재설정할까요? [y/N]" ans
     [[ "$ans" == "y" || "$ans" == "Y" ]] || die "취소했습니다"
   fi
 
@@ -232,5 +232,5 @@ else
 fi
 
 unset ARTEX_RESET_NEWPASS
-echo "✓ ARTEX 관리자 비밀번호를 재설정했습니다. 사용자 이름 ARTEX + 새 비밀번호로 로그인하세요(서비스를 재시작할 필요가 없습니다)."
+echo "✓ Qualipr 관리자 비밀번호를 재설정했습니다. 사용자 이름 Qualipr + 새 비밀번호로 로그인하세요(서비스를 재시작할 필요가 없습니다)."
 echo "  기존에 발급된 로그인 세션(토큰)은 몇 초 안에 모두 무효화됩니다. 계정이 선점·유출된 뒤의 복구라면 커스텀 도구·MCP·LLM·알림 설정도 함께 점검하세요."
