@@ -5,7 +5,7 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/Autumn-27/artex/db"
+	"github.com/Root41D1/qualipr/db"
 )
 
 const maxTaskAssetRequestBytes = 512 << 10

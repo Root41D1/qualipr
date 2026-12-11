@@ -7,7 +7,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/Autumn-27/artex/db"
+	"github.com/Root41D1/qualipr/db"
 )
 
 const maxWorkerMessageBytes = 64 << 10

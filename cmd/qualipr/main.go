@@ -1,4 +1,4 @@
-// Command artex runs the Qualipr backend: the dual SQLite graph stores,
+// Command qualipr runs the Qualipr backend: the dual SQLite graph stores,
 // the event-driven exploration engine, and the JSON HTTP API consumed by the
 // shadcn/ui frontend.
 package main
@@ -16,10 +16,10 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/Autumn-27/artex/agent"
-	"github.com/Autumn-27/artex/config"
-	"github.com/Autumn-27/artex/selfupdate"
-	"github.com/Autumn-27/artex/server"
+	"github.com/Root41D1/qualipr/agent"
+	"github.com/Root41D1/qualipr/config"
+	"github.com/Root41D1/qualipr/selfupdate"
+	"github.com/Root41D1/qualipr/server"
 )
 
 // version is the build version, injected at release time via
@@ -87,7 +87,7 @@ func run() int {
 	if _, e := os.Stat(cfgPath); e == nil {
 		log.Printf("[config] config file: %s", cfgPath)
 	} else {
-		log.Printf("[config] config file: %s (not found - using only environment variable ARTEX_PG_DSN)", cfgPath)
+		log.Printf("[config] config file: %s (not found - using only environment variable QUALIPR_PG_DSN)", cfgPath)
 	}
 
 	sigCtx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)

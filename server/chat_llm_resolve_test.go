@@ -4,7 +4,7 @@ import (
 	"context"
 	"testing"
 
-	"github.com/Autumn-27/artex/db"
+	"github.com/Root41D1/qualipr/db"
 )
 
 // TestChatUnavailableReasonDistinguishesStates pins the operator-facing message

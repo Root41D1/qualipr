@@ -1,4 +1,4 @@
-module github.com/Autumn-27/artex
+module github.com/Root41D1/qualipr
 
 go 1.26.3
 

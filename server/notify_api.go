@@ -8,8 +8,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/Autumn-27/artex/db"
-	"github.com/Autumn-27/artex/notify"
+	"github.com/Root41D1/qualipr/db"
+	"github.com/Root41D1/qualipr/notify"
 )
 
 // 本文件是推送功能的 HTTP 接口。全部路由挂在 requireAuth 之后（见 Handler()），
@@ -476,7 +476,7 @@ func notifyTestMessage(baseURL string) notify.Message {
 			VulnClass: notifyTestClass,
 			Severity:  "low",
 			Summary:   notifyTestSummary,
-			Assets:    []string{"artex.example.com"},
+			Assets:    []string{"qualipr.example.com"},
 			DetailURL: baseURL,
 		}},
 		HomeURL: baseURL,

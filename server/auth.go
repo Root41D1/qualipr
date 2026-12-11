@@ -30,10 +30,10 @@ const (
 	// setupTokenEnv pins the first-run setup token to a known value (headless /
 	// automated deployments). When unset a random token is generated at startup and
 	// printed to the server console only.
-	setupTokenEnv = "ARTEX_SETUP_TOKEN"
+	setupTokenEnv = "QUALIPR_SETUP_TOKEN"
 	// adminPasswordEnv initialises the admin password at startup without the /setup
 	// screen (headless deployments). Ignored once a password is set.
-	adminPasswordEnv = "ARTEX_ADMIN_PASSWORD"
+	adminPasswordEnv = "QUALIPR_ADMIN_PASSWORD"
 	// minPasswordLen mirrors the /setup screen's client-side rule, enforced server side.
 	minPasswordLen = 8
 	// maxPasswordBytes is bcrypt's hard limit: GenerateFromPassword errors past 72
@@ -229,7 +229,7 @@ func (s *Server) verifyToken(tok string) bool {
 }
 
 // bootstrapAuth runs once at startup. It caches the stored password hash and, when
-// no password is set yet, either initialises it from ARTEX_ADMIN_PASSWORD (headless
+// no password is set yet, either initialises it from QUALIPR_ADMIN_PASSWORD (headless
 // deployments) or issues the first-run setup token that /api/auth/init requires.
 func (s *Server) bootstrapAuth() {
 	if s.m == nil || s.m.pg == nil {
@@ -271,7 +271,7 @@ func (s *Server) bootstrapAuth() {
 
 // currentSetupToken returns the setup token that gates /api/auth/init while no
 // password is set, generating (and printing to the console) one on first use.
-// ARTEX_SETUP_TOKEN, when set, is used verbatim and never logged.
+// QUALIPR_SETUP_TOKEN, when set, is used verbatim and never logged.
 func (s *Server) currentSetupToken() string {
 	s.authMu.Lock()
 	defer s.authMu.Unlock()
@@ -441,12 +441,12 @@ func (s *Server) WarnIfExposed(addr string) {
 }
 
 // extractToken reads the JWT from Authorization: Bearer header,
-// artex_token cookie, or ?token= query param (for SSE connections).
+// qualipr_token cookie, or ?token= query param (for SSE connections).
 func extractToken(r *http.Request) string {
 	if h := r.Header.Get("Authorization"); strings.HasPrefix(h, "Bearer ") {
 		return strings.TrimPrefix(h, "Bearer ")
 	}
-	if c, err := r.Cookie("artex_token"); err == nil && c.Value != "" {
+	if c, err := r.Cookie("qualipr_token"); err == nil && c.Value != "" {
 		return c.Value
 	}
 	return r.URL.Query().Get("token")

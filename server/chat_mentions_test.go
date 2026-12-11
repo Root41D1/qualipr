@@ -13,8 +13,8 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/Autumn-27/artex/agent"
-	"github.com/Autumn-27/artex/db"
+	"github.com/Root41D1/qualipr/agent"
+	"github.com/Root41D1/qualipr/db"
 	"github.com/Autumn-27/norma/llm"
 )
 

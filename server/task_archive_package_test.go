@@ -8,7 +8,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	pgdb "github.com/Autumn-27/artex/db"
+	pgdb "github.com/Root41D1/qualipr/db"
 	"github.com/klauspost/compress/zstd"
 )
 
